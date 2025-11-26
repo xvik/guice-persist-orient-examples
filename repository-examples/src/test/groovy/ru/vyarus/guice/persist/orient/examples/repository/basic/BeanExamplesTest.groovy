@@ -1,10 +1,9 @@
 package ru.vyarus.guice.persist.orient.examples.repository.basic
 
+import jakarta.inject.Inject
 import ru.vyarus.guice.persist.orient.db.transaction.template.SpecificTxAction
 import ru.vyarus.guice.persist.orient.examples.AbstractTest
 import ru.vyarus.guice.persist.orient.examples.model.Model
-
-import javax.inject.Inject
 
 /**
  * @author Vyacheslav Rusakov

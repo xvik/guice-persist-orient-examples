@@ -3,11 +3,10 @@ package ru.vyarus.guice.persist.orient.examples.repository.basic
 import com.orientechnologies.orient.core.id.ORecordId
 import com.orientechnologies.orient.core.record.impl.ODocument
 import com.tinkerpop.blueprints.impls.orient.OrientVertex
+import jakarta.inject.Inject
 import ru.vyarus.guice.persist.orient.db.transaction.template.SpecificTxAction
 import ru.vyarus.guice.persist.orient.examples.AbstractTest
 import ru.vyarus.guice.persist.orient.examples.model.Model
-
-import javax.inject.Inject
 
 /**
  * @author Vyacheslav Rusakov

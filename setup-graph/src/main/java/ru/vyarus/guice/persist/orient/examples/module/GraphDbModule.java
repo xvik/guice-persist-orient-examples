@@ -1,6 +1,8 @@
 package ru.vyarus.guice.persist.orient.examples.module;
 
 import com.google.inject.AbstractModule;
+import com.orientechnologies.orient.core.config.OGlobalConfiguration;
+import com.orientechnologies.orient.core.db.OrientDBConfig;
 import ru.vyarus.guice.persist.orient.OrientModule;
 import ru.vyarus.guice.persist.orient.db.data.DataInitializer;
 import ru.vyarus.guice.persist.orient.db.scheme.SchemeInitializer;
@@ -25,7 +27,10 @@ public class GraphDbModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        install(new OrientModule(url, user, password));
+        install(new OrientModule(url, user, password)
+                .withConfig(OrientDBConfig.builder()
+                        .addConfig(OGlobalConfiguration.CREATE_DEFAULT_USERS, true)
+                        .build()));
 
         // (optional) bind custom scheme initializer to register vertex and edge types to use in graph
         bind(SchemeInitializer.class).to(ManualSchemeInitializer.class);

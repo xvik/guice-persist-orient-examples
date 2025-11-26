@@ -1,6 +1,8 @@
 package ru.vyarus.guice.persist.orient.examples.module;
 
 import com.google.inject.AbstractModule;
+import com.orientechnologies.orient.core.config.OGlobalConfiguration;
+import com.orientechnologies.orient.core.db.OrientDBConfig;
 import ru.vyarus.guice.persist.orient.OrientModule;
 import ru.vyarus.guice.persist.orient.db.data.DataInitializer;
 import ru.vyarus.guice.persist.orient.examples.model.Sample;
@@ -26,9 +28,12 @@ public class ObjectDbModule extends AbstractModule {
     @Override
     protected void configure() {
         binder().disableCircularProxies();
-        install(new OrientModule(url, user, password));
+        install(new OrientModule(url, user, password)
+                .withConfig(OrientDBConfig.builder()
+                .addConfig(OGlobalConfiguration.CREATE_DEFAULT_USERS, true)
+                .build()));
 
-        /**
+        /*
          * Package scheme module will register custom SchemeInitializer, which will lookup all
          * classes inside provided package(s) and register all classes in database.
          * Schema registration is a "native" orient logic, but it's extended with special annotations

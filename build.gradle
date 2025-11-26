@@ -1,9 +1,9 @@
 plugins {
-    id 'com.github.ben-manes.versions' version '0.39.0'
+    id 'com.github.ben-manes.versions' version '0.53.0'
 }
 
 wrapper {
-    gradleVersion = '6.9'
+    gradleVersion = '8.14.3'
 }
 
 description = 'Guice-persist-orient examples'
@@ -11,15 +11,22 @@ description = 'Guice-persist-orient examples'
 subprojects {
     apply plugin: 'groovy'
 
-    sourceCompatibility = 1.8
+    java {
+        sourceCompatibility = 11
+    }
 
     repositories { mavenLocal(); mavenCentral() }
     dependencies {
-        implementation ('ru.vyarus:guice-persist-orient:4.1.0')
-        implementation "com.orientechnologies:orientdb-object:3.1.12"
-        implementation "com.orientechnologies:orientdb-graphdb:3.1.12"
+        implementation ('ru.vyarus:guice-persist-orient:5.0.0')
+        implementation "com.orientechnologies:orientdb-object:3.2.46"
+        implementation ("com.orientechnologies:orientdb-graphdb:3.2.46") {
+            exclude group: 'org.codehaus.groovy'
+        }
 
-        testImplementation 'org.spockframework:spock-guice:2.0-groovy-2.5'
+        testImplementation 'org.junit.jupiter:junit-jupiter-api'
+        testImplementation 'org.spockframework:spock-guice:2.4-M6-groovy-4.0'
+
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 
     test {

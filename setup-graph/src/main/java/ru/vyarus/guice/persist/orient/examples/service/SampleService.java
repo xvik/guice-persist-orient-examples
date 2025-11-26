@@ -11,9 +11,9 @@ import com.tinkerpop.blueprints.Direction;
 import com.tinkerpop.blueprints.Vertex;
 import com.tinkerpop.blueprints.impls.orient.OrientBaseGraph;
 import com.tinkerpop.blueprints.impls.orient.OrientVertex;
+import jakarta.inject.Singleton;
 import ru.vyarus.guice.persist.orient.db.PersistentContext;
 
-import javax.inject.Singleton;
 import java.util.List;
 
 import static ru.vyarus.guice.persist.orient.examples.module.init.ManualSchemeInitializer.CLASS_NAME;

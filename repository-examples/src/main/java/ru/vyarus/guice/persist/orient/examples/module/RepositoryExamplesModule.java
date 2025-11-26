@@ -1,6 +1,8 @@
 package ru.vyarus.guice.persist.orient.examples.module;
 
 import com.google.inject.AbstractModule;
+import com.orientechnologies.orient.core.config.OGlobalConfiguration;
+import com.orientechnologies.orient.core.db.OrientDBConfig;
 import ru.vyarus.guice.persist.orient.OrientModule;
 import ru.vyarus.guice.persist.orient.RepositoryModule;
 import ru.vyarus.guice.persist.orient.support.AutoScanSchemeModule;
@@ -24,7 +26,10 @@ public class RepositoryExamplesModule extends AbstractModule {
     @Override
     protected void configure() {
         binder().disableCircularProxies();
-        install(new OrientModule(url, user, password));
+        install(new OrientModule(url, user, password)
+                .withConfig(OrientDBConfig.builder()
+                        .addConfig(OGlobalConfiguration.CREATE_DEFAULT_USERS, true)
+                        .build()));
 
         /*
           Installs all entities annotated with @Persistent annotation

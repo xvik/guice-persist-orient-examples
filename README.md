@@ -1,6 +1,6 @@
 # guice-persist-orient examples
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](http://www.opensource.org/licenses/MIT)
-[![Build Status](https://travis-ci.com/xvik/guice-persist-orient-examples.svg?branch=master)](https://travis-ci.com/xvik/guice-persist-orient-examples)
+[![CI](https://github.com/xvik/guice-persist-orient-examples/actions/workflows/CI.yml/badge.svg)](https://github.com/xvik/guice-persist-orient-examples/actions/workflows/CI.yml)
 
 ### About
 
@@ -9,8 +9,9 @@ Usage examples for [guice-persist-orient](https://github.com/xvik/guice-persist-
 If you can't find answer for your problem in provided examples, please request new sample by 
 [creating new issue](https://github.com/xvik/guice-persist-orient-examples/issues).
 
-All samples build with guice-persist-orient 4.1.0 (orientdb 3.1).
+All samples build with guice-persist-orient 5.0.0 (orientdb 3.2).
 
+* Examples for [v4.1.0 and orient 3.1.x](https://github.com/xvik/guice-persist-orient-examples/tree/orient-3.1.x)
 * Examples for [v4.0.0 and orient 3.0.x](https://github.com/xvik/guice-persist-orient-examples/tree/orient-3.0.x)
 * Examples for [v3.3.2 and orient 2.2.x](https://github.com/xvik/guice-persist-orient-examples/tree/orient-2.2.x)
 * Examples for [v3.2.0 and orient 2.1.x](https://github.com/xvik/guice-persist-orient-examples/tree/orient-2.1.x)

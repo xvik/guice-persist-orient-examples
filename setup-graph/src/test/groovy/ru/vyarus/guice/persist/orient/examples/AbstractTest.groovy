@@ -3,6 +3,7 @@ package ru.vyarus.guice.persist.orient.examples
 import com.google.inject.Inject
 import com.google.inject.persist.PersistService
 import com.orientechnologies.orient.core.Orient
+import com.orientechnologies.orient.core.config.OGlobalConfiguration
 import com.tinkerpop.blueprints.impls.orient.OrientBaseGraph
 import ru.vyarus.guice.persist.orient.db.OrientDBFactory
 import ru.vyarus.guice.persist.orient.db.PersistentContext
@@ -27,6 +28,7 @@ abstract class AbstractTest extends Specification {
     OrientDBFactory info
 
     void setup() {
+        OGlobalConfiguration.SCRIPT_POLYGLOT_USE_GRAAL.setValue(false)
         persistService.start()
     }
 
